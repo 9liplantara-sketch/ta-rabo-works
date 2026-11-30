@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>この研究室に向いている人・向いていない人</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #070708;
+      --bg2: #101114;
+      --line: rgba(255, 255, 255, .14);
+      --text: #f3efe8;
+      --heading: #ffffff;
+      --accent: #ff4d5e;
+      --focus: #ff4d5e;
+      --fit-chrome: calc(1rem + var(--lw-nav-h, 7px) + 52px + .85rem);
+    }
+    html { height: 100%; }
+    body {
+      margin: 0;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 72% 42% at 50% -12%, rgba(255, 77, 94, .16), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      z-index: 10060;
+      padding: .55rem .9rem;
+      background: #fff;
+      color: #111;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip:focus { top: 1rem; outline: 2px solid var(--focus); outline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .mark {
+      flex: 0 0 auto;
+      width: 1.2rem;
+      height: 1.2rem;
+      font-size: 1.2rem;
+      color: var(--accent);
+      line-height: 1;
+      opacity: .92;
+    }
+    .mark-lg { width: 1.6rem; height: 1.6rem; font-size: 1.6rem; }
+    .mark-md { width: 1.35rem; height: 1.35rem; font-size: 1.35rem; }
+    .mark svg { display: block; width: 1em; height: 1em; }
+    .mark-pair { display: inline-flex; flex: 0 0 auto; gap: .2rem; }
+    .heading-line { display: flex; align-items: flex-start; gap: .6rem; }
+    .heading-line > .mark,
+    .heading-line > .mark-pair,
+    .heading-line > .num { margin-top: .18rem; }
+    .heading-line > :last-child { min-width: 0; }
+    .toc a .mark, .detail a .mark, .before a .mark, .related a .mark { margin-top: .18rem; }
+    .fit-frame {
+      height: calc(100vh - var(--fit-chrome));
+      height: calc(100dvh - var(--fit-chrome));
+    }
+    .wrap {
+      width: min(46rem, calc(100% - 2.5rem));
+      height: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 0 1.5rem;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      scroll-padding-top: 1.25rem;
+      scroll-padding-bottom: 1rem;
+    }
+    h2, h3, .item, .section { scroll-margin-top: 1.25rem; scroll-margin-bottom: 1rem; }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: .85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .back {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, .35);
+    }
+    .back:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .en {
+      font-family: 'Space Mono', ui-monospace, monospace;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1, h2, h3 { color: var(--heading); font-weight: 700; line-height: 1.45; }
+    h1 {
+      margin: .45rem 0 0;
+      font-size: clamp(1.7rem, 4.6vw, 2.3rem);
+      letter-spacing: .03em;
+    }
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.35rem, 3vw, 1.65rem);
+    }
+    h2 .en { display: block; margin-bottom: .35rem; }
+    h3 { margin: 0 0 .45rem; font-size: 1.15rem; }
+    .deck {
+      margin: .4rem 0 0;
+      font-size: clamp(1.15rem, 2.6vw, 1.35rem);
+      font-weight: 500;
+      color: var(--heading);
+    }
+    .intro p { margin: 1rem 0 0; }
+    .toc {
+      margin: 2rem 0 0;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+    }
+    .toc p { margin: 0 0 .35rem; font-weight: 700; color: var(--heading); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc a, .detail a, .related a {
+      color: var(--heading);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 77, 94, .7);
+    }
+    .toc a {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      min-height: 44px;
+      padding: .4rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+    .toc li:last-child a { border-bottom: none; }
+    .toc a:hover, .detail a:hover, .related a:hover { color: var(--accent); }
+    .num {
+      flex: 0 0 auto;
+      font-family: 'Space Mono', ui-monospace, monospace;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .section { margin-top: 3.25rem; }
+    .item {
+      margin: 0 0 1.35rem;
+      padding: 1.05rem 1.1rem 1.1rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: var(--bg2);
+    }
+    .item p { margin: 0 0 .85rem; }
+    .item p:last-child { margin-bottom: 0; }
+    .detail { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+    .detail a, .before a {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: .5rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .before { margin: 0; padding-left: 1.3rem; }
+    .before li { margin: .7rem 0; }
+    .before a {
+      font-weight: 700;
+      color: var(--heading);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 77, 94, .7);
+    }
+    .related { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .75rem; }
+    .related a {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: .7rem;
+      min-height: 64px;
+      padding: .85rem 1.1rem;
+      border: 1px solid var(--line);
+      background: var(--bg2);
+    }
+    .related-copy { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+    .related-ja { font-size: 1.05rem; font-weight: 700; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    footer a { color: var(--text); }
+    @media (max-width: 520px) {
+      .wrap { width: min(46rem, calc(100% - 1.5rem)); }
+      .bar { flex-direction: column; align-items: flex-start; gap: .35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wrap { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">本文へスキップ</a>
+  <div class="page active fit-frame">
+  <div class="wrap page-body" id="fit-scroll" tabindex="-1">
+    <header class="bar">
+      <a class="back" href="index.html">光の窓へ戻る</a>
+      <p class="en">Lab Fit</p>
+    </header>
+    <main id="content">
+      <p class="en">For visitors</p>
+      <h1>この研究室に向いている人・向いていない人</h1>
+      <p class="deck">配属を考える方へ</p>
+      <div class="intro">
+        <p>何をつくるかだけでなく、どのように問いを見つけ、日々の研究や制作を進めたいか。研究室を選ぶときには、その進め方との相性も大切です。</p>
+        <p>ここでいう「向いている・向いていない」は、才能や、いま持っている技術を判定するものではありません。自分が望む学び方と、研究室が大切にしている進め方を照らし合わせるための案内です。</p>
+        <p>最初から研究テーマが決まっていたり、一人ですべてを制作できたりする必要はありません。自分で試し、相談しながら進めようとする姿勢を大切にしています。</p>
+      </div>
+      <nav class="toc" aria-label="ページ内目次">
+        <p>このページの内容</p>
+        <ol>
+          <li><a href="#suited"><span class="num">01</span><span class="iconify mark" data-icon="ph:compass-duotone" aria-hidden="true"></span><span>こんな人に向いています</span></a></li>
+          <li><a href="#unsuited"><span class="num">02</span><span class="iconify mark" data-icon="ph:signpost-duotone" aria-hidden="true"></span><span>合わないかもしれない学び方</span></a></li>
+          <li><a href="#before"><span class="num">03</span><span class="iconify mark" data-icon="ph:calendar-dots-duotone" aria-hidden="true"></span><span>配属前に知っておいてほしいこと</span></a></li>
+          <li><a href="#unsure"><span class="num">04</span><span class="iconify mark" data-icon="ph:chat-circle-dots-duotone" aria-hidden="true"></span><span>迷っている方へ</span></a></li>
+        </ol>
+      </nav>
+
+      <section class="section" id="suited" aria-labelledby="suited-title">
+        <h2 id="suited-title"><span class="en">A closer fit</span><span class="heading-line"><span class="iconify mark mark-lg" data-icon="ph:compass-duotone" aria-hidden="true"></span><span>こんな人に向いています</span></span></h2>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">1.</span><span class="iconify mark mark-md" data-icon="ph:magnifying-glass-duotone" aria-hidden="true"></span><span>身近なものから、自分の問いを見つけたい人</span></h3>
+          <p>素材、道具、生活の中の現象に興味を持ち、「なぜだろう」「別の見方はできないだろう」と考えてみたい人。問題を解決することに加えて、まだ気づかれていない問題や見方を作品として提示することにも取り組めます。</p>
+          <p class="detail">
+            <a href="lab_guide.html#specimen"><span class="iconify mark" data-icon="ph:squares-four-duotone" aria-hidden="true"></span>「標本」の課題</a>
+            <a href="lab_guide.html#door"><span class="iconify mark" data-icon="ph:door-duotone" aria-hidden="true"></span>「分析する扉」の課題</a>
+          </p>
+        </article>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">2.</span><span class="mark-pair" aria-hidden="true"><span class="iconify mark mark-md" data-icon="ph:book-open-duotone"></span><span class="iconify mark mark-md" data-icon="ph:wrench-duotone"></span></span><span>調べることと、手を動かすことを行き来したい人</span></h3>
+          <p>文献を読み、観察し、小さく試し、結果から考え直す。頭の中だけで結論を出さず、実物や記録を通して問いを深めたい人に向いています。</p>
+          <p class="detail"><a href="lab_guide.html#overview"><span class="iconify mark" data-icon="ph:arrows-left-right-duotone" aria-hidden="true"></span>研究・制作課題・コンペティションの進め方</a></p>
+        </article>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">3.</span><span class="iconify mark mark-md" data-icon="ph:footprints-duotone" aria-hidden="true"></span><span>研究会の外でも、自分の取り組みを進めたい人</span></h3>
+          <p>毎週の研究会は、一週間の取り組みを持ち寄る場です。日々の調査や制作を自分で進め、何を試し、何が分かり、次に何をするかを共有していきます。</p>
+          <p class="detail"><a href="lab_guide.html#seminar"><span class="iconify mark" data-icon="ph:chat-circle-dots-duotone" aria-hidden="true"></span>毎週の研究会で発表すること</a></p>
+        </article>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">4.</span><span class="iconify mark mark-md" data-icon="ph:chat-circle-dots-duotone" aria-hidden="true"></span><span>行き詰まったときに、相談しながら方法を探せる人</span></h3>
+          <p>自分で進めることは、一人で抱え込むことではありません。分からないことや試したことを伝え、助言を受けながら別の材料や方法を検討できることも、研究を進める力の一つです。</p>
+          <p class="detail"><a href="lab_guide.html#roles"><span class="iconify mark" data-icon="ph:users-three-duotone" aria-hidden="true"></span>学生と教員の関わり方</a></p>
+        </article>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">5.</span><span class="iconify mark mark-md" data-icon="ph:frame-corners-duotone" aria-hidden="true"></span><span>自分の発見を、作品と言葉で人に伝えたい人</span></h3>
+          <p>つくる過程と、その中で分かったことを整理し、論文や展示・発表を通して他者に伝えていきます。論文を中心とした研究にも取り組めます。</p>
+          <p class="detail"><a href="lab_guide.html#outcomes"><span class="iconify mark" data-icon="ph:article-duotone" aria-hidden="true"></span>成果のまとめ方と発表</a></p>
+        </article>
+      </section>
+
+      <section class="section" id="unsuited" aria-labelledby="unsuited-title">
+        <h2 id="unsuited-title"><span class="en">A different expectation</span><span class="heading-line"><span class="iconify mark mark-lg" data-icon="ph:signpost-duotone" aria-hidden="true"></span><span>こうした学び方を期待している場合は、合わないかもしれません</span></span></h2>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">1.</span><span class="iconify mark mark-md" data-icon="ph:list-numbers-duotone" aria-hidden="true"></span><span>テーマや手順を、最初からすべて指定してほしい</span></h3>
+          <p>教員は、問いの見つけ方や制作方法を一緒に考えます。ただし、何に取り組み、次に何をするかを決める中心は学生自身です。完成までの手順があらかじめ用意された課題だけを求める場合は、進め方に違いを感じるかもしれません。</p>
+          <p class="detail">
+            <a href="lab_guide.html#plan"><span class="iconify mark" data-icon="ph:clipboard-text-duotone" aria-hidden="true"></span>配属後の研究計画</a>
+            <a href="lab_guide.html#roles"><span class="iconify mark" data-icon="ph:users-three-duotone" aria-hidden="true"></span>学生と教員の関わり方</a>
+          </p>
+        </article>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">2.</span><span class="iconify mark mark-md" data-icon="ph:clock-duotone" aria-hidden="true"></span><span>週1回の研究会の時間だけで、研究や制作を完結させたい</span></h3>
+          <p>研究会は、その場だけで制作を進める時間ではなく、日々の取り組みを共有し、次の行動を考える時間です。研究会の外で継続して取り組むことが基本になります。</p>
+          <p class="detail"><a href="lab_guide.html#seminar"><span class="iconify mark" data-icon="ph:chat-circle-dots-duotone" aria-hidden="true"></span>毎週の研究会で行うこと</a></p>
+        </article>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">3.</span><span class="iconify mark mark-md" data-icon="ph:desktop-duotone" aria-hidden="true"></span><span>特定のソフトや技法を、順番に教わることを主目的にしたい</span></h3>
+          <p>ワークショップや技術面の支援は行いますが、一律の操作講座や技法講座を中心とした研究室ではありません。自分の問いや作品に必要な方法を、その都度学び、選んでいきます。</p>
+          <p class="detail">
+            <a href="lab_guide.html#faculty-support"><span class="iconify mark" data-icon="ph:users-three-duotone" aria-hidden="true"></span>教員が支援すること</a>
+            <a href="ta_rabo_profile.html"><span class="iconify mark" data-icon="ph:toolbox-duotone" aria-hidden="true"></span>研究室で使う学びの道具</a>
+          </p>
+        </article>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">4.</span><span class="iconify mark mark-md" data-icon="ph:article-duotone" aria-hidden="true"></span><span>作品が完成すれば、調査や文章での説明は不要だと考えている</span></h3>
+          <p>原則として、研究の成果を論文にまとめ、作品展示も行います。作品のみでの最終発表は、十分に高い完成度と内容が認められる場合に例外的に検討します。</p>
+          <p class="detail"><a href="lab_guide.html#outcomes"><span class="iconify mark" data-icon="ph:article-duotone" aria-hidden="true"></span>成果のまとめ方と発表</a></p>
+        </article>
+        <article class="item">
+          <h3 class="heading-line"><span class="num">5.</span><span class="iconify mark mark-md" data-icon="ph:users-three-duotone" aria-hidden="true"></span><span>教員のプロジェクトへの参加を、活動の中心として期待している</span></h3>
+          <p>教員の研究や外部プロジェクトへの参加を相談することはありますが、必要な技術や内容により、依頼できない場合もあります。参加を前提とするのではなく、自分の研究と制作を進めることが活動の軸です。</p>
+          <p class="detail"><a href="lab_guide.html#projects"><span class="iconify mark" data-icon="ph:users-three-duotone" aria-hidden="true"></span>教員のプロジェクトへの参加</a></p>
+        </article>
+      </section>
+
+      <section class="section" id="before" aria-labelledby="before-title">
+        <h2 id="before-title"><span class="en">Before joining</span><span class="heading-line"><span class="iconify mark mark-lg" data-icon="ph:calendar-dots-duotone" aria-hidden="true"></span><span>配属前に知っておいてほしいこと</span></span></h2>
+        <ul class="before">
+          <li>最初の1週目は、10ページ程度の自己紹介スライドを作成します。<a href="lab_guide.html#week1"><span class="iconify mark" data-icon="ph:identification-card-duotone" aria-hidden="true"></span>1週目に共有すること</a></li>
+          <li>最初の約2週間で研究計画を考え、発表します。<a href="lab_guide.html#plan"><span class="iconify mark" data-icon="ph:clipboard-text-duotone" aria-hidden="true"></span>研究計画で整理すること</a></li>
+          <li>制作課題は「標本」から「分析する扉」へ進みます。<a href="lab_guide.html#assignments"><span class="iconify mark" data-icon="ph:wrench-duotone" aria-hidden="true"></span>制作課題の段階</a></li>
+          <li>「標本」は6月の施設公開で発表します。<a href="lab_guide.html#specimen"><span class="iconify mark" data-icon="ph:squares-four-duotone" aria-hidden="true"></span>「標本」と施設公開</a></li>
+          <li>施設公開を含め、年間で計2回の発表・展示に取り組みます。<a href="lab_guide.html#outcomes"><span class="iconify mark" data-icon="ph:article-duotone" aria-hidden="true"></span>年間の発表・展示</a></li>
+          <li>材料費・加工費は原則として自己負担です。ワークショップの材料は特別に提供します。<a href="lab_guide.html#cost"><span class="iconify mark" data-icon="ph:wallet-duotone" aria-hidden="true"></span>材料・制作費の計画</a></li>
+        </ul>
+      </section>
+
+      <section class="section" id="unsure" aria-labelledby="unsure-title">
+        <h2 id="unsure-title"><span class="en">If you are unsure</span><span class="heading-line"><span class="iconify mark mark-lg" data-icon="ph:chat-circle-dots-duotone" aria-hidden="true"></span><span>迷っている方へ</span></span></h2>
+        <p>いまの自分に、すべてが当てはまる必要はありません。自分で問いを見つけ、試し、相談しながら進めてみたいか。その気持ちを、研究室選びの手がかりにしてください。</p>
+        <p>研究室訪問では、気になっていること、試したこと、うまくいかなかったこと、まだ言葉にならない疑問を聞かせてください。ここでどのような取り組みができるか、一緒に考えましょう。</p>
+      </section>
+
+      <section class="section" id="related" aria-labelledby="related-title">
+        <h2 id="related-title"><span class="en">Related pages</span><span class="heading-line"><span class="iconify mark mark-lg" data-icon="ph:link-duotone" aria-hidden="true"></span><span>関連ページ</span></span></h2>
+        <ul class="related">
+          <li>
+            <a href="lab_manager.html?page=policy#policy">
+              <span class="iconify mark" data-icon="ph:flag-duotone" aria-hidden="true"></span>
+              <span class="related-copy">
+                <span class="related-ja">研究室の方針</span>
+                <span class="en">Lab Policy</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="lab_guide.html">
+              <span class="iconify mark" data-icon="ph:calendar-dots-duotone" aria-hidden="true"></span>
+              <span class="related-copy">
+                <span class="related-ja">研究室での一年 — 研究・制作の進め方</span>
+                <span class="en">Lab Guide</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="ta_rabo_profile.html">
+              <span class="iconify mark" data-icon="ph:toolbox-duotone" aria-hidden="true"></span>
+              <span class="related-copy">
+                <span class="related-ja">研究室で使う学びの道具</span>
+                <span class="en">Lab Tools</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <a href="https://www.t-a-labo.com" target="_blank" rel="noopener">t-a-labo.com</a>
+      &nbsp;·&nbsp; ta_rabo
+    </footer>
+  </div>
+  </div>
+  <script src="assets/js/light-window-nav.js?v=12"></script>
+  <script src="assets/js/light-window-fab.js?v=3"></script>
+  <script src="assets/js/light-window-search.js?v=6"></script>
+  <script>
+    (function () {
+      var scroller = document.getElementById('fit-scroll');
+      if (!scroller) return;
+      function revealHash() {
+        var id = (location.hash || '').replace(/^#/, '');
+        if (!id) { scroller.scrollTop = 0; return; }
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView();
+      }
+      window.addEventListener('hashchange', revealHash);
+      window.addEventListener('load', revealHash);
+      window.addEventListener('keydown', function (e) {
+        var active = document.activeElement;
+        var tag = active && active.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (active && active.isContentEditable)) return;
+        if ((e.key === ' ' || e.key === 'Enter') && (tag === 'BUTTON' || tag === 'A')) return;
+        var line = 48;
+        var page = Math.max(120, scroller.clientHeight - 80);
+        if (e.key === 'Home') { scroller.scrollTop = 0; e.preventDefault(); return; }
+        if (e.key === 'End') { scroller.scrollTop = scroller.scrollHeight; e.preventDefault(); return; }
+        var delta = e.key === 'ArrowDown' ? line : e.key === 'ArrowUp' ? -line : e.key === 'PageDown' ? page : e.key === 'PageUp' ? -page : (e.key === ' ' ? (e.shiftKey ? -page : page) : null);
+        if (delta == null) return;
+        scroller.scrollTop += delta;
+        e.preventDefault();
+      });
+      revealHash();
+    })();
+  </script>
+</body>
+</html>
