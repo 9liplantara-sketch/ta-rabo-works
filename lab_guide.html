@@ -48,8 +48,7 @@
     .skip:focus { top: 1rem; outline: 2px solid var(--focus); outline-offset: 3px; }
     a { color: inherit; }
     a:focus-visible,
-    .toc a:focus-visible,
-    .related a:focus-visible {
+    .toc a:focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 3px;
     }
@@ -70,7 +69,7 @@
     .heading-line > .num { margin-top: .18rem; }
     .heading-line > :last-child { min-width: 0; }
     ol.check h3.heading-line::before { flex: 0 0 auto; margin-top: .15rem; }
-    .toc a .mark, .to-fit a .mark, .related a .mark { margin-top: .18rem; }
+    .toc a .mark, .to-fit a .mark { margin-top: .18rem; }
     .guide-frame {
       height: calc(100vh - var(--guide-chrome));
       height: calc(100dvh - var(--guide-chrome));
@@ -197,8 +196,7 @@
     .split article,
     .track,
     .check li,
-    .points div,
-    .related a {
+    .points div {
       border: 1px solid var(--line);
       background: var(--bg2);
     }
@@ -279,32 +277,6 @@
       color: var(--heading);
     }
     .points dd { margin: 0; }
-    .related {
-      list-style: none;
-      margin: 1.15rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: .75rem;
-    }
-    .related a {
-      display: flex;
-      flex-direction: row;
-      align-items: flex-start;
-      gap: .7rem;
-      min-height: 64px;
-      padding: .85rem 1.1rem;
-      text-decoration: none;
-    }
-    .related-copy { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
-    .related a:hover { border-color: rgba(255, 77, 94, .65); box-shadow: 0 0 18px rgba(255, 77, 94, .12); }
-    .related-ja { font-size: 1.05rem; font-weight: 700; color: var(--heading); }
-    footer {
-      margin-top: 3rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line);
-      font-size: 1rem;
-    }
-    footer a { color: var(--text); }
     @media (min-width: 720px) {
       .split { grid-template-columns: 1fr 1fr; }
     }
@@ -314,7 +286,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .wrap { scroll-behavior: auto; }
-      .related a { transition: none; }
     }
   </style>
 </head>
@@ -550,54 +521,7 @@
         <p>自分で計画し、試し、結果を読み取り、次の行動を選ぶ。この循環を、自分の力で回せるようになることを目指します。</p>
         <p>毎週の研究会を待たなくても次に進める。必要な相談を自分から行い、あとはつくり、確かめていける。研究会が進行のきっかけでなくても動けるほど、自分の研究と制作を進められることが理想です。</p>
       </section>
-
-      <section class="section" id="related" aria-labelledby="related-title">
-        <h2 id="related-title"><span class="en">Related pages</span><span class="heading-line"><span class="iconify mark mark-lg" data-icon="ph:link-duotone" aria-hidden="true"></span><span>関連ページ</span></span></h2>
-        <ul class="related">
-          <li>
-            <a href="lab_fit.html">
-              <span class="iconify mark" data-icon="ph:compass-duotone" aria-hidden="true"></span>
-              <span class="related-copy">
-                <span class="related-ja">研究室との相性を考える</span>
-                <span class="en">Lab Fit</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="index.html">
-              <span class="iconify mark" data-icon="ph:app-window-duotone" aria-hidden="true"></span>
-              <span class="related-copy">
-                <span class="related-ja">光の窓</span>
-                <span class="en">Portal</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="lab_manager.html?page=policy#policy">
-              <span class="iconify mark" data-icon="ph:flag-duotone" aria-hidden="true"></span>
-              <span class="related-copy">
-                <span class="related-ja">研究室の方針</span>
-                <span class="en">Lab Policy</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="ta_rabo_profile.html">
-              <span class="iconify mark" data-icon="ph:toolbox-duotone" aria-hidden="true"></span>
-              <span class="related-copy">
-                <span class="related-ja">学びの道具</span>
-                <span class="en">Lab Tools</span>
-              </span>
-            </a>
-          </li>
-        </ul>
-      </section>
     </main>
-
-    <footer>
-      <a href="https://www.t-a-labo.com" target="_blank" rel="noopener">t-a-labo.com</a>
-      &nbsp;·&nbsp; ta_rabo
-    </footer>
   </div>
   </div>
   <script src="assets/js/light-window-nav.js?v=12"></script>
