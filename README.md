@@ -31,6 +31,8 @@ ln -s "/Users/ta_rabo/Desktop/自己紹介とスキル" "/Users/ta_rabo/Desktop/
 | ポータルトップ（index.html） | https://9liplantara-sketch.github.io/ta-rabo-works/index.html |
 | 研究室マネージャー（開発の中心） | https://9liplantara-sketch.github.io/ta-rabo-works/lab_manager.html |
 | 研究の内容と成果 | https://9liplantara-sketch.github.io/ta-rabo-works/lab_research.html |
+| この研究室に向いている人・向いていない人 | https://9liplantara-sketch.github.io/ta-rabo-works/lab_fit.html |
+| 研究室での一年（研究・制作の進め方） | https://9liplantara-sketch.github.io/ta-rabo-works/lab_guide.html |
 | 研究室で使う学びの道具（技術） | https://9liplantara-sketch.github.io/ta-rabo-works/ta_rabo_profile.html |
 | 自己紹介図解 | https://9liplantara-sketch.github.io/ta-rabo-works/ta_rabo_profile.html |
 | 授業デザイン図解（試作・Teaching 用） | https://9liplantara-sketch.github.io/ta-rabo-works/lesson_design.html |
@@ -44,6 +46,8 @@ ln -s "/Users/ta_rabo/Desktop/自己紹介とスキル" "/Users/ta_rabo/Desktop/
 |---|---|
 | [`index.html`](index.html) | ポータルトップ（RGB ナビ。Green＝研究の場、Blue＝学びの道具 など） |
 | [`lab_research.html`](lab_research.html) | 科学＝研究の場（内容・成果・材料DB／粘土系分析プロトタイプ） |
+| [`lab_fit.html`](lab_fit.html) | 配属を考える方向けの入口。研究室との相性を短い項目で確認し、詳細へ進む（ログイン不要） |
+| [`lab_guide.html`](lab_guide.html) | 研究室での一年。配属後の研究・制作課題・コンペティション、研究会、成果と制作費（ログイン不要） |
 | [`lab_techniques.html`](lab_techniques.html) | `ta_rabo_profile.html` へのリダイレクト（旧URL互換） |
 | [`lab_expression.html`](lab_expression.html) | 表現＝デザインとアートの事例（**研究室メンバー限定・Googleログイン必須**） |
 | [`lab_manager.html`](lab_manager.html) | 研究室マネージャー（**研究室方針**・素材ガイド・カレンダー・**研究会スケジュール**・学生進捗・日報） |

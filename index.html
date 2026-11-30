@@ -242,11 +242,16 @@
       border-bottom: 1px solid rgba(255,255,255,.22);
       transition: color .2s ease, border-color .2s ease;
     }
-    .key-card-extra a:hover,
+    .key-card-extra p + p { margin-top: .65rem; }
+    .key-card-extra a:hover {
+      color: #ff4d5e;
+      border-bottom-color: #ff4d5e;
+    }
     .key-card-extra a:focus-visible {
       color: #ff4d5e;
       border-bottom-color: #ff4d5e;
-      outline: none;
+      outline: 2px solid #ff4d5e;
+      outline-offset: 3px;
     }
 
     /* Where is TARA? — RGB/CMY の下（右固定にしない） */
@@ -934,6 +939,8 @@
             初めて訪れた方へ
           </p>
           <p><a href="lab_manager.html?page=policy#policy">研究室の方針について確認してください</a></p>
+          <p><a href="lab_fit.html">この研究室との相性を考える</a></p>
+          <p><a href="lab_guide.html">配属後の研究・制作の進め方</a></p>
         </div>
       </article>
       <article class="key-card">

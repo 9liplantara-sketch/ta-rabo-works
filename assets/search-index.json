@@ -15,6 +15,36 @@
     "keywords": "研究室 方針 初めて 初心者 ポリシー policy RGB 公開"
   },
   {
+    "title": "この研究室に向いている人・向いていない人",
+    "url": "lab_fit.html",
+    "keywords": "配属 向いている 向いていない 相性 訪問 初めて 研究室 選び方 Lab Fit"
+  },
+  {
+    "title": "研究室での一年 — 研究・制作の進め方",
+    "url": "lab_guide.html",
+    "keywords": "研究室 一年 研究 制作 進め方 配属 ガイド Lab Guide 訪問 初めて 学生 教員 研究会 標本 コンペ"
+  },
+  {
+    "title": "研究室での一年 — 配属後の流れ",
+    "url": "lab_guide.html#flow",
+    "keywords": "配属 研究計画 自己紹介 標本 分析する扉 施設公開 制作課題"
+  },
+  {
+    "title": "研究室での一年 — 毎週の研究会",
+    "url": "lab_guide.html#seminar",
+    "keywords": "研究会 発表 週次 進捗 相談 次の一週間"
+  },
+  {
+    "title": "研究室での一年 — 成果と発表",
+    "url": "lab_guide.html#outcomes",
+    "keywords": "論文 展示 施設公開 学内 学外 作品 例外 発表 目安"
+  },
+  {
+    "title": "研究室での一年 — 材料・制作費",
+    "url": "lab_guide.html#cost",
+    "keywords": "制作費 材料費 予算 自己負担 ワークショップ 参考例"
+  },
+  {
     "title": "研究室マネージャー",
     "url": "lab_manager.html",
     "keywords": "技術 研究室 日報 進捗 メンバー 素材 スケジュール"

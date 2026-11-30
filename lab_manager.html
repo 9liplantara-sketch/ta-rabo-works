@@ -1210,6 +1210,27 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
   font-size:.72rem; color:var(--mid); line-height:1.75;
 }
 .policy-note strong { color:var(--white); font-weight:600; }
+.policy-guide-bridge {
+  margin:1rem 0 0; padding:1rem 1.1rem;
+  background:rgba(255,77,94,.07);
+  border:1px solid rgba(255,77,94,.4);
+  border-left:3px solid var(--s-policy);
+}
+.policy-guide-bridge p {
+  font-size:.76rem; color:var(--white); line-height:1.85;
+  margin:0 0 .85rem; max-width:44rem;
+}
+.policy-guide-bridge a {
+  display:inline-flex; align-items:center; min-height:44px;
+  font-size:.84rem; font-weight:700; color:var(--white);
+  text-decoration:none; border-bottom:1px solid rgba(255,77,94,.75);
+}
+.policy-guide-bridge a:hover,
+.policy-guide-bridge a:focus-visible {
+  color:var(--s-policy);
+  outline:2px solid var(--s-policy);
+  outline-offset:3px;
+}
 .policy-career-notice,
 .policy-applicant-notice {
   margin-top:1.4rem; padding:1.15rem 1.2rem;
@@ -1949,6 +1970,10 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
       <p class="policy-prose">完成した研究テーマや、才能への確信がなくても構いません。一方で、自分の関心を探し、学び、行動を起こそうとする意思を大切にしています。</p>
       <p class="policy-prose">研究室では、一律の制作手順や網羅的な技法講座を用意する形ではなく、それぞれの問いに応じて必要な知識と方法を身につけていきます。</p>
       <p class="policy-prose">研究室訪問では、気になっていること、試したこと、うまくいかなかったこと、まだ言葉にならない疑問を聞かせてください。ここでどのような探究ができるか、一緒に考えましょう。</p>
+      <aside class="policy-guide-bridge" aria-label="配属を考えている方へ">
+        <p>配属を考えている方へ。研究室との相性を、短い項目から確認できます。</p>
+        <a href="lab_fit.html">この研究室に向いている人・向いていない人</a>
+      </aside>
 
       <div class="policy-note">
         <strong>道具について</strong> — Adobeなどの操作習得そのものを目的にはしません。制作や研究に必要な手法があれば、その都度一緒に検討します。デジタル設計やAIも、自分で進めるための補助的な制作環境として位置づけます。
