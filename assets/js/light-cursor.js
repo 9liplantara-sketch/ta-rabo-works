@@ -177,7 +177,7 @@
       const pulse = 0.86 + 0.14 * Math.sin(now * 0.008 + p.heading);
       dot(p.x, p.y, p.radius * (1 + bloom * 0.7), p.alpha * pulse);
     }
-    dot(mouse.x, mouse.y, 1.75, 0.95);
+    dot(mouse.x, mouse.y, 3.75, 0.95);
 
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
