@@ -350,6 +350,7 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
 #save-toast.show { opacity:1; transform:translateY(0); }
 
 /* ── HOME DASHBOARD ─────────────────────────── */
+#home-discoveries-slot { margin:0 0 1.2rem; }
 #home-body { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:1.2rem; }
 /* 研究室紹介ヒーロー（ホーム最上部・白黒基調） */
 .home-hero { grid-column:1 / -1; border:1px solid var(--line); border-radius:12px; background:var(--card); padding:1.8rem 2rem; }
@@ -1347,6 +1348,85 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
   font-size:.68rem; color:var(--mid); background:var(--bg3); border:1px solid var(--line);
   padding:.35rem .65rem;
 }
+/* ── みんなの発見 / ホーム最新動画 ─────────────── */
+.home-discoveries { margin:0 0 1.25rem; }
+.home-discoveries-head {
+  display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
+  margin-bottom:.85rem; flex-wrap:wrap;
+}
+.home-discoveries-title {
+  font-size:1.05rem; font-weight:700; color:var(--s-knowledge); letter-spacing:.04em;
+}
+.home-discoveries-lead { margin:.25rem 0 0; font-size:.72rem; color:var(--dim); line-height:1.6; }
+.home-discoveries-empty { font-size:.74rem; color:var(--mid); line-height:1.7; margin:0 0 .75rem; }
+.home-discoveries-grid {
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:.75rem;
+}
+@media (max-width:900px) {
+  .home-discoveries-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (max-width:520px) {
+  .home-discoveries-grid { grid-template-columns:1fr; }
+}
+.home-discovery-card {
+  border:1px solid rgba(122,212,255,.22); background:rgba(0,0,0,.35);
+}
+.home-discovery-media {
+  position:relative; display:block; width:100%; aspect-ratio:16/9; padding:0; border:0;
+  background:#111; cursor:pointer; overflow:hidden;
+}
+.home-discovery-media img, .kd-media img {
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.kd-thumb-fallback { width:100%; height:100%; background:linear-gradient(135deg,#1a1a1a,#2a3340); min-height:4rem; }
+.home-discovery-play {
+  position:absolute; inset:0; display:grid; place-items:center;
+  background:rgba(0,0,0,.25); color:#fff; font-size:2rem;
+}
+.home-discovery-body { padding:.55rem .65rem .7rem; }
+.home-discovery-title { font-size:.78rem; font-weight:700; line-height:1.45; margin-bottom:.3rem; }
+.home-discovery-comment { font-size:.68rem; color:var(--mid); line-height:1.55; margin-bottom:.35rem; }
+.home-discovery-meta { font-size:.62rem; color:var(--dim); }
+.rep-share-row {
+  border:1px solid rgba(122,212,255,.2); padding:.7rem .75rem; margin-bottom:.65rem;
+}
+.rep-share-toggle { display:flex; gap:.45rem; align-items:center; font-size:.74rem; cursor:pointer; }
+.rep-share-url-row { display:flex; gap:.4rem; }
+.rep-share-url-row input { flex:1; }
+.rep-share-preview {
+  display:flex; gap:.6rem; align-items:flex-start; margin-top:.45rem;
+  font-size:.68rem; color:var(--mid); line-height:1.5;
+}
+.rep-share-thumb-img { width:72px; height:40px; object-fit:cover; border:1px solid rgba(255,255,255,.12); }
+.rep-share-preview-warn { color:var(--amber); margin-top:.2rem; }
+.rep-share-remove, .rep-share-actions { margin-top:.45rem; }
+.rep-share-badge {
+  display:inline-block; font-size:.62rem; padding:.1rem .4rem;
+  border:1px solid rgba(122,212,255,.4); color:var(--s-knowledge);
+}
+.rep-share-badge.muted { color:var(--dim); border-color:rgba(255,255,255,.15); }
+.kd-feed { display:grid; gap:.85rem; }
+.kd-card {
+  display:grid; grid-template-columns:160px 1fr; gap:.85rem;
+  border:1px solid rgba(122,212,255,.2); padding:.7rem;
+}
+@media (max-width:640px) {
+  .kd-card { grid-template-columns:1fr; }
+}
+.kd-media {
+  position:relative; border:0; padding:0; background:#111; cursor:pointer; aspect-ratio:16/9; overflow:hidden;
+}
+.kd-kind { font-size:.62rem; color:var(--s-knowledge); margin-bottom:.25rem; }
+.kd-card-title { font-size:.88rem; font-weight:700; margin-bottom:.35rem; }
+.kd-comment { font-size:.74rem; color:var(--mid); line-height:1.6; margin-bottom:.35rem; }
+.kd-reason { font-size:.7rem; color:var(--dim); line-height:1.55; margin-bottom:.4rem; }
+.kd-meta { font-size:.62rem; color:var(--dim); margin-bottom:.4rem; }
+.kd-card-actions { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-top:.45rem; }
+.kd-report-gone { font-size:.62rem; color:var(--amber); }
+.kd-player-frame { position:relative; aspect-ratio:16/9; background:#000; }
+.kd-player-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.kd-player-caption { font-size:.78rem; color:var(--mid); line-height:1.6; margin:.7rem 0; }
+
 .knowledge-note {
   margin-top:.2rem; padding:.85rem 1rem; background:var(--bg3);
   border:1px solid var(--line); border-left:2px solid rgba(122,212,255,.45);
@@ -1660,7 +1740,10 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
       </div>
       <div class="page-sub">次回研究会・学生進捗・日報の一覧</div>
     </div>
-    <div class="page-body" id="home-body"></div>
+    <div class="page-body">
+      <div id="home-discoveries-slot"></div>
+      <div id="home-body"></div>
+    </div>
   </div>
 
   <div class="page" id="page-materials" style="--page-color:var(--s-materials)">
@@ -2252,6 +2335,14 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
             </button>
           </div>
           <div class="form-row">
+            <label class="form-label">研究室の知見に共有する（任意・複数可）</label>
+            <div class="rep-attach-help">日報本文とは別に、選んだ URL・コメント・紹介理由だけが「みんなの発見」に保存されます。初期状態はオフです。URL 入力だけでは外部取得しません（プレビューボタンで取得）。</div>
+            <div id="rep-share-list"></div>
+            <button type="button" class="btn btn-ghost rep-attach-add" onclick="KnowledgeDiscoveries.addShareItemRow()">
+              <span class="iconify" data-icon="ph:sparkle-duotone" style="margin-right:.3rem"></span>共有する URL を追加
+            </button>
+          </div>
+          <div class="form-row">
             <label class="form-label">共有範囲</label>
             <select id="rep-visibility">
               <option value="private" selected>本人と教員のみ（private）</option>
@@ -2412,13 +2503,72 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
   </div>
 </div>
 
+<!-- MODAL: 発見を共有 -->
+<div class="modal-overlay" id="modal-discovery-form">
+  <div class="modal" style="max-width:560px;max-height:90vh;overflow:auto">
+    <div class="modal-title">
+      <span class="iconify" data-icon="ph:sparkle-duotone" style="color:var(--s-knowledge);margin-right:.4rem"></span>発見を共有
+    </div>
+    <div class="modal-row">
+      <label class="modal-label">URL（必須）</label>
+      <div class="rep-share-url-row">
+        <input type="url" id="kd-form-url" placeholder="https://…">
+        <button type="button" class="btn btn-ghost" onclick="KnowledgeDiscoveries.previewDiscoveryForm()">プレビュー</button>
+      </div>
+      <div id="kd-form-preview" class="rep-share-preview"></div>
+    </div>
+    <div class="modal-row">
+      <label class="modal-label">タイトル</label>
+      <input type="text" id="kd-form-title" placeholder="自動取得・修正可">
+    </div>
+    <div class="modal-row">
+      <label class="modal-label">一言コメント（必須）</label>
+      <input type="text" id="kd-form-comment" maxlength="500">
+    </div>
+    <div class="modal-row">
+      <label class="modal-label">紹介する理由（任意）</label>
+      <textarea id="kd-form-reason" maxlength="2000" style="min-height:80px"></textarea>
+    </div>
+    <div class="modal-row">
+      <label class="modal-label">タグ（任意）</label>
+      <input type="text" id="kd-form-tags" placeholder="カンマ区切り">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="KnowledgeDiscoveries.closeDiscoveryForm()">キャンセル</button>
+      <button class="btn btn-primary" onclick="KnowledgeDiscoveries.submitDiscoveryForm()">共有する</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: 動画プレイヤー（クリック後に読み込み） -->
+<div class="modal-overlay" id="modal-discovery-player">
+  <div class="modal" style="max-width:720px">
+    <div class="modal-title">動画</div>
+    <div id="kd-player-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="KnowledgeDiscoveries.closePlayer()">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <!-- v クエリはキャッシュ対策。seminar-schedule.js を更新したら値も更新する -->
 <script src="./data/seminar-schedule.js?v=2026-07-29-sheet-only"></script>
 <script src="assets/js/ta-rabo-auth.js?v=2026-10-works-auth"></script>
+<script src="assets/js/knowledge-discoveries-client.js?v=2026-12-discoveries"></script>
 <script src="assets/js/member-analysis-ui-logic.js?v=2026-08-m2f"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
-window.TA_RABO_API_BASE = window.TA_RABO_API_BASE || 'https://ta-rabo-works.vercel.app';
+(function () {
+  /* Preview ブランチ上では同一オリジンの API を使う（本番 ta-rabo-works.vercel.app へ誤接続しない） */
+  const host = location.hostname;
+  const onPreviewBranch =
+    /^ta-rabo-works-git-(?!main(?:-|$))[a-z0-9-]+\.vercel\.app$/i.test(host);
+  if (onPreviewBranch) {
+    window.TA_RABO_API_BASE = location.origin;
+  } else {
+    window.TA_RABO_API_BASE = window.TA_RABO_API_BASE || 'https://ta-rabo-works.vercel.app';
+  }
+})();
 
 function logoutLabAuth() {
   cancelEditReportIfActive();
@@ -5261,6 +5411,7 @@ function renderKnowledgeRecordsShell() {
     </p>
     <div class="ks-layer-tabs">
       <button type="button" class="ks-layer-tab active" data-ks-layer="records">RECORDS / SOURCES · 共有記録</button>
+      <button type="button" class="ks-layer-tab" data-ks-layer="discoveries">みんなの発見</button>
       <button type="button" class="ks-layer-tab" data-ks-layer="knowledge">KNOWLEDGE · 知見</button>
     </div>
     <div id="ks-records-panel">
@@ -5284,6 +5435,9 @@ function renderKnowledgeRecordsShell() {
       <div class="ks-feed" id="ks-feed"></div>
       <div id="ks-feed-footer" style="margin-top:.85rem;text-align:center"></div>
     </div>
+    <div id="ks-discoveries-panel" style="display:none">
+      ${typeof KnowledgeDiscoveries !== 'undefined' ? KnowledgeDiscoveries.discoveriesPanelHtml() : ''}
+    </div>
     <div id="ks-knowledge-panel" style="display:none">
       ${renderLegacyKnowledgePanelHtml()}
     </div>`;
@@ -5296,11 +5450,18 @@ function bindKnowledgeLayerTabs() {
       knowledgeState.layer = layer;
       document.querySelectorAll('[data-ks-layer]').forEach((b) => b.classList.toggle('active', b.dataset.ksLayer === layer));
       const records = document.getElementById('ks-records-panel');
+      const discoveries = document.getElementById('ks-discoveries-panel');
       const knowledge = document.getElementById('ks-knowledge-panel');
       if (records) records.style.display = layer === 'records' ? '' : 'none';
+      if (discoveries) discoveries.style.display = layer === 'discoveries' ? '' : 'none';
       if (knowledge) knowledge.style.display = layer === 'knowledge' ? '' : 'none';
+      if (layer === 'discoveries' && window.KnowledgeDiscoveries) {
+        KnowledgeDiscoveries.bindDiscoveriesPanel();
+        KnowledgeDiscoveries.loadDiscoveriesFeed({ reset: true });
+      }
     });
   });
+  if (window.KnowledgeDiscoveries) KnowledgeDiscoveries.bindDiscoveriesPanel();
 }
 
 function renderKnowledgeFeed() {
@@ -5918,6 +6079,7 @@ function clearReportFormFields({ resetDate = false } = {}) {
   if (vis) vis.value = 'private';
   const attachList = document.getElementById('rep-attach-list');
   if (attachList) attachList.innerHTML = '';
+  if (window.KnowledgeDiscoveries) KnowledgeDiscoveries.clearShareForm();
   updateVisibilityHelp();
   const dateEl = document.getElementById('rep-date');
   if (dateEl) renderSessionKeyOptions(dateEl.value, null);
@@ -6006,6 +6168,7 @@ async function startEditReport(id) {
 
   fillReportForm(rep);
   enterReportEditMode(id);
+  if (window.KnowledgeDiscoveries) KnowledgeDiscoveries.loadSharesForReport(id);
   document.getElementById('report-form-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -6071,17 +6234,34 @@ function saveReport() {
 async function saveReportApi(didToday) {
   setReportSaveBusy(true);
   try {
-    await apiFetch('/api/daily-reports', {
+    const saved = await apiFetch('/api/daily-reports', {
       method: 'POST',
       body: JSON.stringify(buildReportPayload(didToday)),
     });
+    const reportId = saved?.report?.id || null;
+    let shareMsg = '';
+    if (window.KnowledgeDiscoveries && reportId) {
+      const share = await KnowledgeDiscoveries.syncSharesAfterReportSave(reportId, { keepForm: true });
+      if (share.saved) shareMsg = ` / 知見共有 ${share.saved} 件`;
+      if (share.failed?.length) {
+        shareMsg += `（共有失敗 ${share.failed.length} 件 — 入力は保持しています）`;
+        showSeminarToast(`日報は保存されました${shareMsg}`);
+        invalidateProgressReportsCache();
+        currentReportView = 'mine';
+        setReportView('mine');
+        await renderReports();
+        return;
+      }
+      KnowledgeDiscoveries.clearShareForm();
+    }
     invalidateProgressReportsCache();
     resetReportFormMode();
     currentReportView = 'mine';
     setReportView('mine');
     await renderReports();
     if (document.getElementById('page-progress')?.classList.contains('active')) renderStudents();
-    showSeminarToast('日報を Neon に保存しました');
+    if (window.KnowledgeDiscoveries) KnowledgeDiscoveries.renderHomeDiscoveriesSection();
+    showSeminarToast(`日報を Neon に保存しました${shareMsg}`);
   } catch (e) {
     // 失敗時は form をクリアしない（認証切れでも入力内容を保持）
     console.warn('[reports] save failed', e);
@@ -6098,11 +6278,24 @@ async function updateReportApi(id, didToday) {
       method: 'PATCH',
       body: JSON.stringify(buildReportPayload(didToday)),
     });
+    let shareMsg = '';
+    if (window.KnowledgeDiscoveries) {
+      const share = await KnowledgeDiscoveries.syncSharesAfterReportSave(id, { keepForm: true });
+      if (share.saved) shareMsg = ` / 知見共有 ${share.saved} 件`;
+      if (share.failed?.length) {
+        shareMsg += `（共有失敗 ${share.failed.length} 件 — 入力は保持しています）`;
+        showSeminarToast(`日報は更新されました${shareMsg}`);
+        invalidateProgressReportsCache();
+        await renderReports();
+        return;
+      }
+    }
     invalidateProgressReportsCache();
     resetReportFormMode();
     await renderReports();
     if (document.getElementById('page-progress')?.classList.contains('active')) renderStudents();
-    showSeminarToast('日報を更新しました');
+    if (window.KnowledgeDiscoveries) KnowledgeDiscoveries.renderHomeDiscoveriesSection();
+    showSeminarToast(`日報を更新しました${shareMsg}`);
   } catch (e) {
     // 失敗時は form をクリアしない（認証切れでも入力内容を保持）
     console.warn('[reports] update failed', e);
@@ -6538,6 +6731,8 @@ function renderHome() {
 
   // 研究室紹介・RGB/CMY の説明は「光の窓」(index.html) 側へ移した。
   // ここは運用ダッシュボード（研究会・進捗・日報）に集中する。
+  // 最新動画4件は #home-discoveries-slot（最上部）へ別描画。
+  if (window.KnowledgeDiscoveries) KnowledgeDiscoveries.renderHomeDiscoveriesSection();
   el.innerHTML = taskAlertHTML + nextSemHTML + `
     <!-- 素材ガイド -->
     <div class="home-card" style="--card-color:var(--s-materials)" onclick="goPage('materials')">

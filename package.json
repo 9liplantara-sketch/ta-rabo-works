@@ -31,6 +31,7 @@
     "verify:member-analysis-v3-master": "node scripts/verify-member-analysis-v3-master.mjs",
     "verify:member-analysis-local-worker": "node scripts/verify-member-analysis-local-worker.mjs",
     "verify:knowledge-k1": "node scripts/verify-knowledge-k1.mjs",
+    "verify:knowledge-discoveries": "node scripts/verify-knowledge-discoveries.mjs",
     "verify:vercel-functions": "node scripts/verify-vercel-functions.mjs",
     "member-analysis-worker": "node scripts/member-analysis-worker.mjs",
     "smoke:phase-1-5": "node scripts/smoke-test-phase-1-5.mjs",

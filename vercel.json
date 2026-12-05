@@ -22,6 +22,14 @@
       "destination": "/api/knowledge?resource=records"
     },
     {
+      "source": "/api/knowledge-discoveries",
+      "destination": "/api/knowledge?resource=discoveries"
+    },
+    {
+      "source": "/api/knowledge-link-preview",
+      "destination": "/api/knowledge?resource=link-preview"
+    },
+    {
       "source": "/api/psych-assessments/sync",
       "destination": "/api/psych-assessments?action=sync"
     }
