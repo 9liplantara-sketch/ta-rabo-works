@@ -244,8 +244,12 @@ async function main() {
   const authJs = readFileSync(new URL('../assets/js/ta-rabo-auth.js', import.meta.url), 'utf8');
   assert(authJs.includes('global.location.assign(url)'), 'login uses location.assign');
   assert(
-    authJs.includes('https://ta-rabo-works.vercel.app/api/auth/google?next='),
-    'login navigates to Vercel /api/auth/google',
+    authJs.includes('`${getApiBase()}/api/auth/google?next='),
+    'login navigates to API base /api/auth/google',
+  );
+  assert(
+    authJs.includes("global.TA_RABO_API_BASE || 'https://ta-rabo-works.vercel.app'"),
+    'API base defaults to Vercel production',
   );
   assert(!authJs.includes('9liplantara-sketch.github.io'), 'login script does not depend on GitHub Pages');
 
