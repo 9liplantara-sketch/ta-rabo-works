@@ -1825,6 +1825,7 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
       <div class="neon-roadmap-notice">
         <strong>データについて</strong> — 学生名は Neon <code>students</code> が正本です。進捗サマリーは <code>daily_reports</code> の最新1件を表示します。詳細な履歴・編集は日報ページを利用してください。
       </div>
+      <p class="progress-report-link"><a class="btn btn-ghost" href="lab_checklist.html">研究・制作チェックリストの見本・A4印刷</a></p>
       <div class="student-grid" id="student-grid"></div>
     </div>
   </div>
@@ -4750,7 +4751,10 @@ async function renderStudents() {
           ${st.email ? `<div class="student-info-theme">${escapeHtml(st.email)}</div>` : ''}
         </div>
       </div>
-      <div class="student-body">${bodyHTML}</div>`;
+      <div class="student-body">
+        <p class="progress-report-link"><a class="btn btn-ghost" href="lab_checklist.html?student=${encodeURIComponent(st.neonId)}">研究・制作チェックリストを開く</a></p>
+        ${bodyHTML}
+      </div>`;
     grid.appendChild(card);
   });
 

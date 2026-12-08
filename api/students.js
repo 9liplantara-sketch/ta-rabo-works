@@ -6,6 +6,7 @@ import {
 } from '../lib/db.js';
 import { requireSession, enrichUserFromDb } from '../lib/auth.js';
 import { withCors, readJsonBody } from '../lib/http.js';
+import { handleResearchChecklist } from '../lib/research-checklist.js';
 import {
   normalizeOptionalStudentEmail,
   resolveCreateLoginEnabled,
@@ -108,6 +109,10 @@ async function handleDailyReportReadinessAudit(req, res, user) {
 export default withCors(async (req, res) => {
   const session = await requireSession(req);
   const user = await enrichUserFromDb(session);
+
+  if (req.query?.action === 'research-checklist') {
+    return handleResearchChecklist(req, res, user);
+  }
 
   // admin-only diagnostic action（function limit 上 api/students.js に統合）
   if (req.query?.action === 'daily-report-readiness') {
