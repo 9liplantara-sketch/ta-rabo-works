@@ -999,6 +999,33 @@
     margin-top: 0.9rem;
   }
 
+  .tool-card-vtype {
+    display: grid;
+    grid-template-columns: 1fr 64px;
+    gap: 1rem 1.1rem;
+    align-items: start;
+  }
+
+  .tool-card-vtype-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    display: block;
+    justify-self: end;
+  }
+
+  @media (max-width: 640px) {
+    .tool-card-vtype {
+      grid-template-columns: 1fr;
+    }
+    .tool-card-vtype-icon {
+      width: 56px;
+      height: 56px;
+      justify-self: start;
+      order: -1;
+    }
+  }
+
   .tool-app {
     font-family: 'Space Mono', monospace;
     font-size: 0.58rem;
@@ -1409,6 +1436,7 @@
     <div class="soft-icon" title="Gemini"><img src="assets/software/googlegemini.svg" alt=""><span>Gemini</span></div>
     <div class="soft-icon" title="NotebookLM"><img src="assets/software/notebooklm.svg" alt=""><span>NotebookLM</span></div>
     <div class="soft-icon" title="n8n"><img src="assets/software/n8n.svg" alt=""><span>n8n</span></div>
+    <a class="soft-icon" title="VType" href="vtype.html"><img src="assets/software/vtype.svg" alt=""><span>VType</span></a>
   </div>
 
   <div class="tool-flow" aria-label="進め方の流れ">
@@ -1477,6 +1505,18 @@
         <span class="tool-app-icon"><img src="assets/software/figma.svg" alt="">Figma</span>
       </div>
     </div>
+    <a class="tool-card tool-card-vtype" href="vtype.html" style="text-decoration:none;color:inherit">
+      <div class="tool-card-vtype-copy">
+        <div class="tool-card-phase">07 — Lab App · β</div>
+        <div class="tool-card-title">VType</div>
+        <div class="tool-card-body">声で入力し、話した内容を読みやすい文章に整えるMacアプリです。現在は試験提供中です。紹介ページから、対応環境、インストール手順、利用条件、プライバシーを確認できます。</div>
+        <div class="tool-card-apps">
+          <span class="tool-app-icon"><img src="assets/software/vtype.svg" alt="">VType</span>
+          <span class="tool-app">β版</span>
+        </div>
+      </div>
+      <img class="tool-card-vtype-icon" src="assets/vtype/icon.png" alt="VType のアプリアイコン">
+    </a>
   </div>
 </section>
 

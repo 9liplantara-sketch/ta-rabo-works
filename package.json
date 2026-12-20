@@ -8,6 +8,8 @@
     "serve": "bash scripts/serve-local.sh",
     "verify:phase-1-5": "node scripts/verify-phase-1-5.mjs",
     "verify:auth-session": "node scripts/verify-auth-session.mjs",
+    "verify:vtype-auth": "node scripts/verify-vtype-auth.mjs",
+    "vtype:local-api": "node scripts/vtype-local-api.mjs",
     "verify:auth-session-recovery": "node scripts/verify-auth-session-recovery.mjs",
     "verify:student-daily-report-readiness": "node scripts/verify-student-daily-report-readiness.mjs",
     "verify:seminar-schedule": "node scripts/verify-seminar-schedule.mjs",

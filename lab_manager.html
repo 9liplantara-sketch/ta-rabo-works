@@ -1597,6 +1597,9 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
     <div class="nav-item" data-page="members" id="nav-members" style="display:none;--nav-color:var(--cat-members)">
       <span class="iconify icon-nav" data-icon="ph:users-three-duotone" style="color:var(--cat-members)"></span>メンバー管理
     </div>
+    <div class="nav-item" data-page="software" id="nav-software" style="display:none;--nav-color:var(--cat-members)">
+      <span class="iconify icon-nav" data-icon="ph:app-window-duotone" style="color:var(--cat-members)"></span>ソフトウェア管理
+    </div>
   </div>
   <div class="nav-footer">
     <div class="nav-footer-text" id="nav-student-count">— students enrolled</div>
@@ -2134,6 +2137,25 @@ main { flex:1; overflow:hidden; display:flex; flex-direction:column; }
     </div>
   </div>
 
+  <!-- ══ PAGE: ソフトウェア管理（教員のみ） ═══════ -->
+  <div class="page" id="page-software" style="--page-color:var(--cat-members)">
+    <div class="page-head">
+      <div>
+        <div class="page-label">06 — Software</div>
+        <div class="page-title">
+          <span class="iconify icon-md" data-icon="ph:app-window-duotone" style="color:var(--cat-members);margin-right:.4rem"></span>ソフトウェア管理
+        </div>
+      </div>
+      <div class="page-sub">研究室で提供するソフトウェアの利用状況</div>
+    </div>
+    <div class="page-body" id="software-body">
+      <div class="neon-roadmap-notice">
+        <strong>VType</strong> — 利用者名簿はメンバー管理を使います。ここには利用時間、概算料金、上限、利用可否だけを表示します。音声や文章は表示しません。
+      </div>
+      <div id="software-admin-panel">読み込み前です。</div>
+    </div>
+  </div>
+
   <!-- ══ PAGE: 日報 ══════════════════════ -->
   <div class="page" id="page-reports" style="--page-color:var(--s-reports)">
     <div class="page-head">
@@ -2444,6 +2466,7 @@ function updateAuthUI() {
   const studentRow = document.getElementById('rep-student-row');
   const profilePanel = document.getElementById('lab-profile-panel');
   const navMembers = document.getElementById('nav-members');
+  const navSoftware = document.getElementById('nav-software');
   const navMemberAnalysis = document.getElementById('nav-member-analysis');
   if (!statusEl) return;
 
@@ -2488,6 +2511,7 @@ function updateAuthUI() {
     if (studentRow) studentRow.style.display = 'none';
     if (adminTab) adminTab.style.display = user.role === 'admin' ? '' : 'none';
     if (navMembers) navMembers.style.display = user.role === 'admin' ? '' : 'none';
+    if (navSoftware) navSoftware.style.display = (user.role === 'admin' || isLocalSoftwarePreview()) ? '' : 'none';
     if (navMemberAnalysis) navMemberAnalysis.style.display = user.role === 'admin' ? '' : 'none';
     // students API が未実装(404)なら表示名編集は保存できないので隠す
     if (profilePanel) profilePanel.style.display = (user.studentId && STUDENTS_API_READY !== false) ? 'block' : 'none';
@@ -2500,6 +2524,7 @@ function updateAuthUI() {
     if (studentRow) studentRow.style.display = '';
     if (adminTab) adminTab.style.display = 'none';
     if (navMembers) navMembers.style.display = 'none';
+    if (navSoftware) navSoftware.style.display = isLocalSoftwarePreview() ? '' : 'none';
     if (navMemberAnalysis) navMemberAnalysis.style.display = 'none';
     if (profilePanel) profilePanel.style.display = 'none';
   }
@@ -7247,6 +7272,101 @@ async function saveNeonStudentRow(id) {
   }
 }
 
+
+function isLocalSoftwarePreview() {
+  return location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+}
+
+async function renderSoftwarePage() {
+  const panel = document.getElementById('software-admin-panel');
+  if (!panel) return;
+  const user = getSessionUser();
+  if ((!user || user.role !== 'admin') && !isLocalSoftwarePreview()) {
+    panel.innerHTML = '<div class="empty-state">教員のみアクセスできます。</div>';
+    return;
+  }
+  panel.innerHTML = '読み込み中です。';
+  try {
+    const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    const apiBase = local ? 'http://127.0.0.1:8790' : getApiBase();
+    let token = getSessionToken();
+    if (local) {
+      token = sessionStorage.getItem('vtype_local_admin_token') || '';
+      if (!token) {
+        const localSession = await fetch(apiBase + '/api/auth/local-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: '9liplant.ara@gmail.com' })
+        });
+        const localData = await localSession.json();
+        token = localData.token || '';
+        if (token) sessionStorage.setItem('vtype_local_admin_token', token);
+      }
+    }
+    const response = await fetch(apiBase + '/api/vtype?action=admin-summary', {
+      headers: token ? { Authorization: 'Bearer ' + token } : {}
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || '読み込めませんでした');
+    const rows = (data.users || []).map(function (item) {
+      const email = escapeHtml(item.email);
+      return '<tr><td>' + email + '</td><td>' + (item.dictations || 0) +
+        '</td><td>' + Math.round(item.audioSeconds || 0) + '</td><td>' +
+        (item.inputTokens || 0) + ' / ' + (item.outputTokens || 0) +
+        '</td><td>' + (item.estimatedYen || 0) +
+        ' 円</td><td><input data-limit-email="' + email + '" type="number" min="0" value="' +
+        (item.monthlyAudioSecondsLimit || 0) + '" style="width:5.5rem"> 秒</td><td>' +
+        '<label><input data-enable-email="' + email + '" type="checkbox"' +
+        (item.vtypeEnabled === false ? '' : ' checked') + '> 利用可</label></td></tr>';
+    }).join('') || '<tr><td colspan="7">まだ利用はありません。</td></tr>';
+    const errors = (data.errors || []).map(function (item) {
+      return '<li>' + escapeHtml(item.path || '') + ' / ' + (item.status || '') + ' / ' +
+        escapeHtml(item.code || '') + (item.count ? ' ×' + item.count : '') + '</li>';
+    }).join('') || '<li>今月のエラーはありません。</li>';
+    panel.innerHTML =
+      '<p>利用者数 ' + (data.totals?.users || 0) +
+      ' ／ 音声入力 ' + (data.totals?.dictations || 0) +
+      ' 回 ／ 利用時間 ' + Math.round(data.totals?.audioSeconds || 0) +
+      ' 秒 ／ API利用 ' + (data.totals?.inputTokens || 0) + ' / ' + (data.totals?.outputTokens || 0) +
+      ' ／ 概算 ' + (data.totals?.estimatedYen || 0) +
+      ' 円 ／ 処理中の予約 ' + Math.round((data.reservedUsd || 0) * (data.usdJpy || 150)) +
+      ' 円 ／ 上限 ' + (data.monthlyYenCap || 1000) + ' 円</p>' +
+      '<p><label>月額予算上限 <input id="software-cap" type="number" min="1" value="' + (data.monthlyYenCap || 1000) + '"></label> ' +
+      '<button type="button" class="btn btn-primary" id="software-save-cap">保存</button></p>' +
+      '<div style="overflow-x:auto"><table style="min-width:760px;width:100%"><thead><tr><th>利用者</th><th>回数</th><th>秒</th><th>API利用</th><th>概算</th><th>利用者別上限</th><th>利用可否</th></tr></thead><tbody>' +
+      rows + '</tbody></table></div>' +
+      '<p><button type="button" class="btn btn-primary" id="software-save-users">利用者設定を保存</button></p>' +
+      '<p>エラー発生状況</p><ul>' + errors + '</ul>';
+    document.getElementById('software-save-cap').onclick = async function () {
+      await fetch(apiBase + '/api/vtype?action=admin-settings', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ monthlyYenCap: Number(document.getElementById('software-cap').value) })
+      });
+      renderSoftwarePage();
+    };
+    document.getElementById('software-save-users').onclick = async function () {
+      const limits = panel.querySelectorAll('[data-limit-email]');
+      for (const input of limits) {
+        const email = input.getAttribute('data-limit-email');
+        const enabled = panel.querySelector('[data-enable-email="' + email + '"]');
+        await fetch(apiBase + '/api/vtype?action=admin-settings', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            monthlyAudioSecondsLimit: Number(input.value || 0),
+            vtypeEnabled: !!(enabled && enabled.checked)
+          })
+        });
+      }
+      renderSoftwarePage();
+    };
+  } catch (err) {
+    panel.innerHTML = '<div class="empty-state">ソフトウェア管理を読み込めませんでした。教員アカウントでログインしているか、VType の管理APIが応答しているかを確認してください。</div>';
+  }
+}
+
 function renderMembersPage() {
   const panel = document.getElementById('members-admin-panel');
   if (!panel) return;
@@ -8118,6 +8238,9 @@ function goPage(name) {
   if (name === 'member-analysis' && !isLabAdmin()) {
     name = 'home';
   }
+  if (name === 'software' && !isLabAdmin() && !isLocalSoftwarePreview()) {
+    name = 'home';
+  }
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const navEl = document.querySelector(`.nav-item[data-page="${name}"]`);
@@ -8137,6 +8260,7 @@ function goPage(name) {
   }
   if (name === 'knowledge') renderKnowledge();
   if (name === 'members') renderMembersPage();
+  if (name === 'software') renderSoftwarePage();
   if (name === 'member-analysis') renderMemberAnalysis();
   if (name === 'progress') renderStudents();
   if (name === 'reports') renderReports();

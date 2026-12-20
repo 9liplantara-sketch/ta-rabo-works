@@ -24,6 +24,10 @@
     {
       "source": "/api/psych-assessments/sync",
       "destination": "/api/psych-assessments?action=sync"
+    },
+    {
+      "source": "/api/vtype",
+      "destination": "/api/students?resource=vtype"
     }
   ]
 }

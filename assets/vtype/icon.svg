@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img">
+  <title>VType</title>
+  <rect x="72" y="72" width="880" height="880" rx="210" fill="#ffffff" stroke="#dce1e3" stroke-width="6"/>
+  <path d="M292 312L512 732" stroke="#141719" stroke-width="108" stroke-linecap="round" fill="none"/>
+  <path d="M732 312L512 732" stroke="#00d8d8" stroke-width="108" stroke-linecap="round" fill="none"/>
+</svg>

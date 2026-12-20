@@ -7,6 +7,7 @@ import {
 import { requireSession, enrichUserFromDb } from '../lib/auth.js';
 import { withCors, readJsonBody } from '../lib/http.js';
 import { handleResearchChecklist } from '../lib/research-checklist.js';
+import { handleVtypeRequest } from '../lib/vtype-handler.js';
 import {
   normalizeOptionalStudentEmail,
   resolveCreateLoginEnabled,
@@ -107,6 +108,12 @@ async function handleDailyReportReadinessAudit(req, res, user) {
 }
 
 export default withCors(async (req, res) => {
+  // Hobby plan function limit: /api/vtype is rewritten here.
+  if (req.query?.resource === 'vtype') {
+    await handleVtypeRequest(req, res);
+    return;
+  }
+
   const session = await requireSession(req);
   const user = await enrichUserFromDb(session);
 

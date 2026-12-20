@@ -1,0 +1,14 @@
+{
+  "source": "VType app icon geometry from scripts/make-vtype-icon.swift",
+  "canvas": 1024,
+  "plate": { "inset": 72, "radius": 210, "fill": "#ffffff", "stroke": "#dce1e3", "strokeWidth": 6 },
+  "mark": {
+    "strokeWidth": 108,
+    "leftTop": [292, 312],
+    "rightTop": [732, 312],
+    "vertex": [512, 732],
+    "charcoal": "#141719",
+    "cyan": "#00d8d8",
+    "mono": "#e8e2d8"
+  }
+}

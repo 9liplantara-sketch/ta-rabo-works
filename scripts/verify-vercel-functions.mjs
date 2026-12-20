@@ -3,7 +3,7 @@
  * Vercel Hobby plan: max 12 Serverless Functions per deployment.
  * Counts api root .js files and one-level subdir .js files (not lib helpers).
  */
-import { readdir, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,7 +28,13 @@ async function listFunctionEntrypoints(dir, prefix = '') {
   return files.sort();
 }
 
-const functions = await listFunctionEntrypoints(API_DIR);
+const ignored = new Set(
+  (await readFile(path.join(ROOT, '.vercelignore'), 'utf8').catch(() => ''))
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#')),
+);
+const functions = (await listFunctionEntrypoints(API_DIR)).filter((file) => !ignored.has(file));
 const count = functions.length;
 const ok = count <= HOBBY_LIMIT;
 

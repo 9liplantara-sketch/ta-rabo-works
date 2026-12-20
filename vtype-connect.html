@@ -22,6 +22,7 @@
   <h1>VType の認証</h1>
   <p id="status">研究室サイトのログイン状態を確認しています…</p>
   <button id="login" hidden>研究室サイトにログイン</button>
+  <button id="local" hidden>ローカル検証用の管理者セッションを使う</button>
 </main>
 <script>
 (function () {
@@ -29,6 +30,8 @@
   const params = new URLSearchParams(location.search);
   const statusEl = document.getElementById('status');
   const loginBtn = document.getElementById('login');
+  const localBtn = document.getElementById('local');
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') localBtn.hidden = false;
   const apiBase = (window.TA_RABO_API_BASE || (location.hostname === '127.0.0.1' || location.hostname === 'localhost'
     ? 'http://127.0.0.1:8790'
     : 'https://ta-rabo-works.vercel.app')).replace(/\/$/, '');
@@ -82,9 +85,32 @@
   }
 
   loginBtn.onclick = function () {
+    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+      localBtn.click();
+      return;
+    }
     TaRaboAuth.setAuthReturn('vtype-connect.html');
     TaRaboAuth.loginWithGoogle('vtype-connect.html');
   };
+  localBtn.onclick = async function () {
+    try {
+      const response = await fetch(apiBase + '/api/auth/local-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: '9liplant.ara@gmail.com' })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.token) {
+        setStatus('ローカル検証用のセッションを作れませんでした。');
+        return;
+      }
+      TaRaboAuth.setSession(data.token, data.user);
+      await handoff();
+    } catch (err) {
+      setStatus('ローカル検証用の認証に失敗しました。');
+    }
+  };
+
   TaRaboAuth.bootstrapAuth({ allowRedirect: false }).then(handoff).catch(function () {
     setStatus('ログイン状態を確認できませんでした。');
     loginBtn.hidden = false;

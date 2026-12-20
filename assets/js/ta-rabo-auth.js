@@ -9,6 +9,7 @@
     'lab_expression.html',
     'lesson_design.html',
     'vtype-connect.html',
+    'vtype.html',
   ]);
 
   const AUTH_ERRORS = {
