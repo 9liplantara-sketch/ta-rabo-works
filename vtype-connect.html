@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VType の認証を引き継いでいます</title>
+<script>
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+    window.TA_RABO_API_BASE = 'http://127.0.0.1:8790';
+  }
+</script>
+<script src="assets/js/ta-rabo-auth.js"></script>
+<style>
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#080c10; color:#e8e2d8; font-family:"Hiragino Sans", sans-serif; }
+  main { width:min(520px, calc(100% - 2rem)); }
+  p { line-height:1.8; color:#9aa3ad; }
+  button { font: inherit; padding:.6rem 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>VType の認証</h1>
+  <p id="status">研究室サイトのログイン状態を確認しています…</p>
+  <button id="login" hidden>研究室サイトにログイン</button>
+</main>
+<script>
+(function () {
+  const PKCE_KEY = 'vtype_pkce_handoff';
+  const params = new URLSearchParams(location.search);
+  const statusEl = document.getElementById('status');
+  const loginBtn = document.getElementById('login');
+  const apiBase = (window.TA_RABO_API_BASE || (location.hostname === '127.0.0.1' || location.hostname === 'localhost'
+    ? 'http://127.0.0.1:8790'
+    : 'https://ta-rabo-works.vercel.app')).replace(/\/$/, '');
+
+  function readPkce() {
+    let challenge = params.get('challenge') || '';
+    let redirect = params.get('redirect') || '';
+    if (challenge && redirect) {
+      try { sessionStorage.setItem(PKCE_KEY, JSON.stringify({ challenge: challenge, redirect: redirect })); } catch (_) {}
+      return { challenge: challenge, redirect: redirect };
+    }
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(PKCE_KEY) || '{}');
+      return { challenge: saved.challenge || '', redirect: saved.redirect || '' };
+    } catch (_) {
+      return { challenge: '', redirect: '' };
+    }
+  }
+
+  const pkce = readPkce();
+  const challenge = pkce.challenge;
+  const redirect = pkce.redirect;
+
+  function setStatus(text) { statusEl.textContent = text; }
+
+  async function handoff() {
+    if (!challenge || !redirect) {
+      setStatus('VType から開き直してください。');
+      return;
+    }
+    const token = TaRaboAuth.getSessionToken();
+    if (!token) {
+      setStatus('研究室サイトにログインすると、VType へ認証を引き継げます。');
+      loginBtn.hidden = false;
+      return;
+    }
+    const response = await fetch(apiBase + '/api/vtype?action=handoff', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ challenge: challenge, redirect_uri: redirect })
+    });
+    const data = await response.json().catch(function () { return {}; });
+    if (!response.ok) {
+      setStatus(data.error || '認証を引き継げませんでした。');
+      return;
+    }
+    try { sessionStorage.removeItem(PKCE_KEY); } catch (_) {}
+    const next = new URL(redirect);
+    next.searchParams.set('code', data.code);
+    location.replace(next.toString());
+  }
+
+  loginBtn.onclick = function () {
+    TaRaboAuth.setAuthReturn('vtype-connect.html');
+    TaRaboAuth.loginWithGoogle('vtype-connect.html');
+  };
+  TaRaboAuth.bootstrapAuth({ allowRedirect: false }).then(handoff).catch(function () {
+    setStatus('ログイン状態を確認できませんでした。');
+    loginBtn.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

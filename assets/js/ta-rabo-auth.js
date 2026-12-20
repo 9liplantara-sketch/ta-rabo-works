@@ -8,6 +8,7 @@
     'lab_manager.html',
     'lab_expression.html',
     'lesson_design.html',
+    'vtype-connect.html',
   ]);
 
   const AUTH_ERRORS = {
