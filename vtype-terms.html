@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VType 利用規約</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1117;
+    --rgb-green: #2ee66a;
+    --rgb-blue-l: #8aabff;
+    --off-white: #e8e2d8;
+    --mid: #7a7570;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--off-white);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+  }
+  a { color: var(--rgb-blue-l); }
+  .portal-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.95rem 1.25rem;
+    border-bottom: 1px solid #1a2030;
+  }
+  .portal-bar a, .portal-bar span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    color: var(--mid);
+  }
+  main {
+    width: min(880px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2.4rem 0 4rem;
+  }
+  .kicker {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--rgb-green);
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+  }
+  h1 { font-size: 2rem; letter-spacing: 0.04em; margin-bottom: 0.55rem; }
+  h2 { font-size: 1rem; letter-spacing: 0.06em; margin: 1.4rem 0 0.75rem; }
+  p, li { color: var(--mid); line-height: 1.85; font-size: 0.92rem; }
+  ul { padding-left: 1.2rem; }
+  section {
+    border: 1px solid #1a2030;
+    background: var(--bg2);
+    padding: 1.35rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .note { margin-top: 0.7rem; font-size: 0.82rem; color: var(--mid); line-height: 1.85; }
+</style>
+</head>
+<body>
+  <div class="portal-bar">
+    <a href="vtype.html">← VType</a>
+    <span>利用規約</span>
+  </div>
+  <main>
+    <div class="kicker">VType · 研究室β版</div>
+    <h1>利用規約</h1>
+    <p>研究室向け VType は試験提供中のβ版です。個人利用版 VType 0.1 とは別のアプリです。現在配布中の版は 0.1.1 です。</p>
+
+    <section>
+      <h2>利用できる人</h2>
+      <ul>
+        <li>研究室サイトにログインできるメンバーが使えます。</li>
+        <li>ログイン許可を止めると、VType も使えなくなります。</li>
+        <li>研究室ログインを残したまま、VType だけ利用を止めることもできます。</li>
+        <li>利用者による Groq APIキーの入力は不要です。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>利用の上限</h2>
+      <ul>
+        <li>研究室全体の月額上限を超えると、その月の共通API利用は止まります。</li>
+        <li>利用者ごとの利用時間上限が設定されている場合は、その上限にも従います。</li>
+        <li>現行の試験提供では、研究室サイトの案内にある上限に従います。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>現行版 0.1.1 の保存</h2>
+      <ul>
+        <li>履歴は各 Mac に最大24時間保存します。</li>
+        <li>音声、認識原文、整形文、個人辞書、個人設定は、使っている Mac に保存します。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>次期バージョン 0.1.2 で予定している保存</h2>
+      <p class="note">以下は準備中の次期バージョンの内容です。現在配布中の 0.1.1 では使えません。</p>
+      <ul>
+        <li>履歴の初期設定は、この Mac への保存です。</li>
+        <li>Google スプレッドシートへの長期保存は任意です。許可した場合だけ、本人のアカウントへ保存します。</li>
+        <li>詳細は <a href="vtype-privacy.html">プライバシーポリシー</a> を確認してください。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>試験提供</h2>
+      <ul>
+        <li>β版のため、認識結果や貼り付けが期待どおりにならないことがあります。</li>
+        <li>配布の開始、更新、停止は、研究室の案内に従います。</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

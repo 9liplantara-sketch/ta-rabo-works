@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VType プライバシーポリシー</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1117;
+    --rgb-green: #2ee66a;
+    --rgb-blue-l: #8aabff;
+    --off-white: #e8e2d8;
+    --mid: #7a7570;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--off-white);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+  }
+  a { color: var(--rgb-blue-l); }
+  .portal-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.95rem 1.25rem;
+    border-bottom: 1px solid #1a2030;
+  }
+  .portal-bar a, .portal-bar span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    color: var(--mid);
+  }
+  main {
+    width: min(880px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2.4rem 0 4rem;
+  }
+  .kicker {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--rgb-green);
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+  }
+  h1 { font-size: 2rem; letter-spacing: 0.04em; margin-bottom: 0.55rem; }
+  h2 { font-size: 1rem; letter-spacing: 0.06em; margin: 1.4rem 0 0.75rem; }
+  p, li { color: var(--mid); line-height: 1.85; font-size: 0.92rem; }
+  ul { padding-left: 1.2rem; }
+  section {
+    border: 1px solid #1a2030;
+    background: var(--bg2);
+    padding: 1.35rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .note { margin-top: 0.7rem; font-size: 0.82rem; color: var(--mid); line-height: 1.85; }
+</style>
+</head>
+<body>
+  <div class="portal-bar">
+    <a href="vtype.html">← VType</a>
+    <span>プライバシーポリシー</span>
+  </div>
+  <main>
+    <div class="kicker">VType · 研究室β版</div>
+    <h1>プライバシーポリシー</h1>
+    <p>この方針は、研究室向け VType が扱う情報の保存場所と送信先を説明します。個人利用版 VType 0.1 とは別のアプリです。現在配布中の版は 0.1.1 です。</p>
+
+    <section>
+      <h2>現行版 0.1.1 でこの Mac に保存するもの</h2>
+      <ul>
+        <li>音声、認識原文、整形文、個人辞書、個人設定は、使っている Mac に保存します。</li>
+        <li>履歴は各 Mac に最大24時間保存します。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>共通サーバーが扱うもの</h2>
+      <ul>
+        <li>共通サーバーとデータベースには、音声・原文・整形文・個人辞書を保存しません。</li>
+        <li>音声認識と文章整形のため、その1回の処理に必要なデータだけを中継サーバー経由で送ります。</li>
+        <li>共通サーバーが残すのは、許可状態、利用時間、回数、API利用量、概算料金、エラー種別です。</li>
+        <li>ログと管理者画面にも、音声、本文、認証情報は残しません。研究室の管理者は、メンバーの入力本文を読めません。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>次期バージョン 0.1.2 で予定している扱い</h2>
+      <p class="note">以下は準備中の次期バージョンの内容です。現在配布中の 0.1.1 では使えません。</p>
+      <ul>
+        <li>履歴は各 Mac に最新10件を残します。古い完了済みの履歴は、新しい入力に合わせて入れ替わります。</li>
+        <li>失敗した入力や、まだ同期していない入力は、確認できるまで別に残します。</li>
+        <li>Google スプレッドシートへの長期保存は任意です。初期設定では、この Mac だけに履歴を残します。</li>
+        <li>利用者が Google 連携を許可した場合だけ、本人の Google アカウントに「VType 履歴」スプレッドシートを作り、入力本文を保存します。</li>
+        <li>使う権限は、このアプリが作成または開いたファイルだけを扱う drive.file です。Google ドライブ全体は見ません。</li>
+        <li>Google の接続情報は、この Mac のキーチェーンに保存します。音声は Google へ送りません。</li>
+        <li>連携を解除すると、この Mac からの同期を止めます。すでに本人のスプレッドシートへ保存した行は、本人が Google 側で管理します。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>問い合わせ</h2>
+      <p>この方針についての問い合わせは、研究室サイトの管理者へ連絡してください。</p>
+      <p><a href="vtype-terms.html">利用規約</a> ／ <a href="vtype.html">VType の説明</a></p>
+    </section>
+  </main>
+</body>
+</html>
