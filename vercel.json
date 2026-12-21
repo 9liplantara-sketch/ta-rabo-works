@@ -1,5 +1,7 @@
 {
   "version": 2,
+  "buildCommand": "node scripts/assert-vtype-required-api.mjs",
+  "outputDirectory": ".",
   "functions": {
     "api/*.js": {
       "maxDuration": 10
