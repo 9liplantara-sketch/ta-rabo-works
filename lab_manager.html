@@ -7330,8 +7330,8 @@ async function renderSoftwarePage() {
       ' 秒 ／ API利用 ' + (data.totals?.inputTokens || 0) + ' / ' + (data.totals?.outputTokens || 0) +
       ' ／ 概算 ' + (data.totals?.estimatedYen || 0) +
       ' 円 ／ 処理中の予約 ' + Math.round((data.reservedUsd || 0) * (data.usdJpy || 150)) +
-      ' 円 ／ 上限 ' + (data.monthlyYenCap || 1000) + ' 円</p>' +
-      '<p><label>月額予算上限 <input id="software-cap" type="number" min="1" value="' + (data.monthlyYenCap || 1000) + '"></label> ' +
+      ' 円 ／ 上限 ' + (data.monthlyYenCap || 700) + ' 円</p>' +
+      '<p><label>月額予算上限 <input id="software-cap" type="number" min="1" value="' + (data.monthlyYenCap || 700) + '"></label> ' +
       '<button type="button" class="btn btn-primary" id="software-save-cap">保存</button></p>' +
       '<div style="overflow-x:auto"><table style="min-width:760px;width:100%"><thead><tr><th>利用者</th><th>回数</th><th>秒</th><th>API利用</th><th>概算</th><th>利用者別上限</th><th>利用可否</th></tr></thead><tbody>' +
       rows + '</tbody></table></div>' +
