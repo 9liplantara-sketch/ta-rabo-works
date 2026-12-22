@@ -67,7 +67,7 @@
     height: 88px;
     border-radius: 20px;
     display: block;
-    margin-bottom: 1rem;
+    margin-bottom: 0.7rem;
   }
   .kicker {
     font-family: 'Space Mono', monospace;
@@ -130,32 +130,52 @@
     border-color: var(--rgb-blue);
     color: #080c10;
     font-weight: 700;
-    margin-top: 0.75rem;
+    margin-top: 0.15rem;
   }
   #download-login:hover, #download-local:hover {
     background: var(--rgb-blue-l);
     border-color: var(--rgb-blue-l);
   }
-  /* アプリをダウンロード: ログインボタンの色を反転し、ブルーの枠にする */
+  /* アプリをダウンロード: ブルーで塗り、バージョン表記と同じ大きさにする */
+  .download-stack {
+    display: grid;
+    justify-items: end;
+  }
   .download-btn {
-    background: transparent;
+    justify-self: stretch;
+    background: var(--rgb-blue);
     border-color: var(--rgb-blue);
-    color: var(--rgb-blue-l);
-    margin-top: 0.15rem;
+    color: #080c10;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: normal;
+    gap: 0.4rem;
+    padding: 0.55rem 0.8rem;
+    margin-top: 0;
+  }
+  .download-btn svg {
+    width: 0.9rem;
+    height: 0.9rem;
   }
   .download-btn:hover {
-    background: var(--rgb-blue);
+    background: var(--rgb-blue-l);
+    border-color: var(--rgb-blue-l);
     color: #080c10;
   }
   .download-btn[aria-disabled="true"] {
     opacity: 0.45;
     pointer-events: none;
   }
+  .hero-download .status {
+    margin: 0.5rem 0 0;
+  }
   .hero-download .note {
-    margin-top: 0.7rem;
+    margin-top: 0.45rem;
     max-width: 290px;
-    font-size: 0.78rem;
-    line-height: 1.7;
+    font-size: 0.7rem;
+    line-height: 1.55;
   }
   .action-btn[hidden], .hero-download [hidden] { display: none; }
   .shots {
@@ -175,6 +195,9 @@
     .hero-download {
       align-items: flex-start;
       text-align: left;
+    }
+    .download-stack {
+      justify-items: start;
     }
     .hero-download img {
       width: 64px;
@@ -199,18 +222,20 @@
       </div>
       <div class="hero-download" id="download">
         <img src="assets/vtype/icon.png" alt="VType のアプリアイコン">
-        <a class="action-btn download-btn" id="download-link" href="#" aria-disabled="true" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12"></path>
-            <path d="m7 10 5 5 5-5"></path>
-            <path d="M5 21h14"></path>
-          </svg>
-          <span>アプリをダウンロード</span>
-        </a>
-        <button type="button" class="action-btn" id="download-login" hidden>研究室サイトにログイン</button>
-        <button type="button" class="action-btn" id="download-local" hidden>ローカル検証用の管理者セッションを使う</button>
-        <div class="status" id="download-status">ログイン状態を確認しています</div>
-        <p class="note" id="download-requirement">ダウンロードと共通APIの利用には、研究室サイトのログインが必要です。</p>
+        <div class="download-stack">
+          <a class="action-btn download-btn" id="download-link" href="#" aria-disabled="true" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span>アプリをダウンロード</span>
+          </a>
+          <button type="button" class="action-btn" id="download-login" hidden>研究室サイトにログイン</button>
+          <button type="button" class="action-btn" id="download-local" hidden>ローカル検証用の管理者セッションを使う</button>
+          <div class="status" id="download-status">ログイン状態を確認しています</div>
+        </div>
+        <p class="note" id="download-requirement">ダウンロードと共通APIの利用には、<br>研究室サイトのログインが必要です。</p>
         <p class="note" id="download-auth-note" hidden></p>
       </div>
     </div>
